@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashmir Wild Honey — Pure Apis Cerana from Rawalakot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════════ */
+:root {
+  --honey:       #c97a1a;
+  --honey-light: #e8a83e;
+  --honey-pale:  #f5d98b;
+  --amber:       #7a3e00;
+  --cream:       #fdf6e3;
+  --parchment:   #f0e4c3;
+  --forest:      #2d4a2f;
+  --forest-light:#3e6641;
+  --bark:        #4a3520;
+  --text:        #2a1f0f;
+  --muted:       #7a6040;
+  --white:       #fffef9;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+img { display: block; width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; border: none; }
+
+/* ══════════════════════════════════════
+   GRAIN TEXTURE OVERLAY
+══════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ══════════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════════ */
+h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.15; color: var(--amber); }
+h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 700; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; }
+h3 { font-size: 1.4rem; font-weight: 500; }
+
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--honey);
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* ══════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════ */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+}
+
+section { padding: clamp(70px, 10vw, 130px) 0; }
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(.4,0,.2,1), transform 0.9s cubic-bezier(.4,0,.2,1);
+}
+.reveal.up { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; }
+.d4 { transition-delay: .4s; }
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 clamp(20px, 5vw, 60px);
+  transition: background .4s, box-shadow .4s;
+}
+nav.scrolled {
+  background: rgba(253,246,227,0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(201,122,26,.15);
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--amber);
+  transition: color .3s;
+}
+.nav-logo span { color: var(--honey); font-style: normal; }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bark);
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--honey); }
+.nav-cta {
+  padding: 10px 24px;
+  background: var(--honey);
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background .3s, transform .3s;
+  border-radius: 2px;
+}
+.nav-cta:hover { background: var(--amber); transform: translateY(-1px); }
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* Decorative honeycomb SVG bg */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(232,168,62,.18) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-left {
+  padding: clamp(100px, 14vw, 160px) clamp(20px, 5vw, 60px) 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border: 1.5px solid rgba(201,122,26,.3);
+  border-radius: 40px;
+  margin-bottom: 28px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--honey);
+  background: rgba(201,122,26,.06);
+  opacity: 0;
+  animation: fadeUp .8s .2s forwards;
+}
+
+.hero-badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--honey);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(1.4); }
+}
+
+.hero h1 {
+  opacity: 0;
+  animation: fadeUp .9s .4s forwards;
+}
+.hero h1 em {
+  color: var(--honey);
+  font-style: italic;
+  display: block;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 420px;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeUp .9s .6s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp .9s .8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 34px;
+  background: var(--honey);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all .35s;
+}
+.btn-primary:hover { background: var(--amber); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(122,62,0,.25); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 34px;
+  background: transparent;
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1.5px solid rgba(122,62,0,.3);
+  border-radius: 2px;
+  transition: all .35s;
+}
+.btn-secondary:hover { border-color: var(--amber); background: rgba(122,62,0,.05); }
+
+.hero-trust {
+  display: flex;
+  gap: 28px;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(201,122,26,.18);
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp .9s 1s forwards;
+}
+.trust-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--bark);
+}
+.trust-pill-icon { font-size: 1.1rem; }
+
+.hero-right {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: zoomIn 12s ease-out forwards;
+}
+
+@keyframes zoomIn { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+.hero-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--cream) 0%, transparent 25%);
+}
+
+/* Floating honey drip accent */
+.drip-accent {
+  position: absolute;
+  bottom: 60px;
+  left: -20px;
+  background: var(--honey);
+  color: var(--white);
+  padding: 20px 28px;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 8px 8px 32px rgba(0,0,0,.15);
+  opacity: 0;
+  animation: slideIn 1s 1.2s forwards;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+.drip-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.drip-label { font-size: 0.7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-top: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   ORIGIN STRIP
+══════════════════════════════════════ */
+.origin-strip {
+  position: relative;
+  overflow: hidden;
+}
+.origin-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://picsum.photos/seed/mountain3/1600/900') center 60%/cover no-repeat fixed;
+  z-index: 0;
+  opacity: 0.18;
+}
+.origin-strip-inner {
+  position: relative;
+  z-index: 1;
+  background: rgba(45,74,47,0.92);
+  display: flex;
+  align-items: stretch;
+}
+.origin-item {
+  flex: 1;
+  padding: 32px 28px;
+  border-right: 1px solid rgba(255,255,255,.08);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: background .3s;
+}
+.origin-item:last-child { border-right: none; }
+.origin-item:hover { background: rgba(255,255,255,.05); }
+.origin-icon { font-size: 1.6rem; flex-shrink: 0; }
+.origin-text strong { display: block; color: var(--honey-pale); font-size: .9rem; font-weight: 700; }
+.origin-text span { font-size: .78rem; color: rgba(255,255,255,.45); }
+
+/* ══════════════════════════════════════
+   STORY SECTION
+══════════════════════════════════════ */
+.story {
+  background: var(--parchment);
+  position: relative;
+  overflow: hidden;
+}
+.story::before {
+  content: '❧';
+  position: absolute;
+  top: 40px; right: 60px;
+  font-size: 10rem;
+  color: rgba(201,122,26,.07);
+  pointer-events: none;
+  line-height: 1;
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.story-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
+  position: relative;
+}
+.story-img {
+  overflow: hidden;
+  border-radius: 3px;
+}
+.story-img img {
+  height: 220px;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.4,0,.2,1);
+}
+.story-img:hover img { transform: scale(1.06); }
+.story-img.tall { grid-row: span 2; }
+.story-img.tall img { height: 452px; }
+
+.story-content h2 { margin-bottom: 20px; }
+.story-content p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+.story-sig {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  color: var(--honey);
+  margin-top: 24px;
+}
+
+/* ══════════════════════════════════════
+   WHY APIS CERANA
+══════════════════════════════════════ */
+.why {
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.why-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://picsum.photos/seed/beeswarm/1600/900') center/cover no-repeat fixed;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+.why-header { text-align: center; margin-bottom: 64px; position: relative; z-index: 1; }
+.why-header h2 { margin-bottom: 14px; }
+.why-header p { color: var(--muted); font-weight: 300; max-width: 520px; margin: 0 auto; }
+
+.why > .container { position: relative; z-index: 1; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(201,122,26,.12);
+}
+.why-card {
+  background: var(--cream);
+  padding: 44px 36px;
+  text-align: center;
+  transition: background .3s, transform .4s;
+  position: relative;
+  overflow: hidden;
+}
+.why-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 3px;
+  background: var(--honey);
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+.why-card:hover::after { width: 60%; }
+.why-card:hover { background: var(--white); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.07); z-index: 2; }
+
+.why-icon {
+  font-size: 2.6rem;
+  margin-bottom: 20px;
+  display: block;
+  transition: transform .4s;
+}
+.why-card:hover .why-icon { transform: scale(1.15) rotate(-5deg); }
+.why-card h3 { color: var(--amber); margin-bottom: 10px; font-size: 1.15rem; }
+.why-card p { font-size: .9rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+/* ══════════════════════════════════════
+   PRODUCT SECTION
+══════════════════════════════════════ */
+.products {
+  background: var(--bark);
+  position: relative;
+  overflow: hidden;
+}
+.products::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,168,62,.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.products-header { text-align: center; margin-bottom: 64px; }
+.products-header h2 { color: var(--honey-pale); }
+.products-header p { color: rgba(255,255,255,.45); font-weight: 300; max-width: 460px; margin: 0 auto; margin-top: 12px; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all .4s cubic-bezier(.4,0,.2,1);
+}
+.product-card:hover {
+  background: rgba(255,255,255,.08);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.3);
+  border-color: rgba(232,168,62,.3);
+}
+.product-img {
+  position: relative;
+  overflow: hidden;
+  height: 240px;
+}
+.product-img img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.4,0,.2,1);
+}
+.product-card:hover .product-img img { transform: scale(1.07); }
+
+.product-tag {
+  position: absolute;
+  top: 16px; left: 16px;
+  padding: 5px 14px;
+  background: var(--honey);
+  color: var(--white);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.product-body { padding: 28px 26px 32px; }
+.product-body h3 { color: var(--honey-pale); font-size: 1.2rem; margin-bottom: 8px; }
+.product-body p { color: rgba(255,255,255,.45); font-size: .88rem; line-height: 1.7; font-weight: 300; margin-bottom: 20px; }
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.product-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--honey-light);
+  line-height: 1;
+}
+.product-price small { font-size: .7rem; font-family: 'Lato', sans-serif; font-weight: 400; color: rgba(255,255,255,.3); display: block; margin-top: 2px; }
+.btn-buy {
+  padding: 10px 20px;
+  background: var(--honey);
+  color: var(--white);
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all .3s;
+}
+.btn-buy:hover { background: var(--honey-light); transform: translateY(-1px); }
+
+/* ══════════════════════════════════════
+   PROCESS
+══════════════════════════════════════ */
+.process {
+  position: relative;
+  overflow: hidden;
+}
+.process::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://picsum.photos/seed/alpinemeadow/1600/900') center/cover no-repeat fixed;
+  z-index: 0;
+}
+.process::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(240,228,195,0.90);
+  z-index: 0;
+}
+.process-header { text-align: center; margin-bottom: 64px; position: relative; z-index: 1; }
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: rgba(201,122,26,.18);
+  position: relative;
+  z-index: 1;
+}
+.process-step {
+  background: rgba(240,228,195,0.82);
+  backdrop-filter: blur(4px);
+  padding: 44px 28px;
+  text-align: center;
+  position: relative;
+  transition: background .3s;
+}
+.process-step:hover { background: rgba(253,246,227,0.95); }
+.step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: rgba(201,122,26,.12);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.step-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+.process-step h3 { font-size: 1.05rem; color: var(--amber); margin-bottom: 10px; }
+.process-step p { font-size: .85rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+.testimonials {
+  position: relative;
+  overflow: hidden;
+}
+.testimonials::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://picsum.photos/seed/goldcomb/1600/900') center/cover no-repeat fixed;
+  z-index: 0;
+}
+.testimonials::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(253,246,227,0.93);
+  z-index: 0;
+}
+.testimonials-header { text-align: center; margin-bottom: 60px; position: relative; z-index: 1; }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+.testi-card {
+  background: var(--white);
+  padding: 36px;
+  border-radius: 4px;
+  border-top: 3px solid var(--honey);
+  transition: transform .4s, box-shadow .4s;
+}
+.testi-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.08); }
+.testi-stars { color: var(--honey); font-size: 1rem; letter-spacing: 2px; margin-bottom: 16px; }
+.testi-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--bark);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.testi-author strong { font-size: .88rem; color: var(--amber); display: block; }
+.testi-author span { font-size: .78rem; color: var(--muted); }
+
+/* ══════════════════════════════════════
+   CTA BANNER
+══════════════════════════════════════ */
+.cta-banner {
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://picsum.photos/seed/honeydrip/1600/900') center/cover no-repeat fixed;
+  z-index: 0;
+}
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(122,62,0,0.88) 0%, rgba(74,53,32,0.92) 100%);
+  z-index: 0;
+}
+.cta-banner > * { position: relative; z-index: 1; }
+.cta-banner h2 { color: var(--honey-pale); margin-bottom: 14px; }
+.cta-banner p { color: rgba(255,255,255,.72); font-weight: 300; font-size: 1.05rem; max-width: 460px; margin: 0 auto 36px; }
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: var(--white);
+  color: var(--amber);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all .35s;
+}
+.btn-white:hover { background: var(--parchment); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,.15); }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  background: var(--bark);
+  padding: 60px 0 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.footer-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--honey-pale);
+  margin-bottom: 12px;
+}
+.footer-brand p {
+  font-size: .85rem;
+  color: rgba(255,255,255,.35);
+  line-height: 1.8;
+  max-width: 260px;
+}
+.footer-col h5 {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--honey-pale);
+  margin-bottom: 16px;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+.footer-col ul li a {
+  font-size: .85rem;
+  color: rgba(255,255,255,.35);
+  transition: color .3s;
+}
+.footer-col ul li a:hover { color: var(--honey-light); }
+.footer-bottom {
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.2); }
+.footer-socials { display: flex; gap: 12px; }
+.footer-social {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+  transition: all .3s;
+}
+.footer-social:hover { border-color: var(--honey); background: rgba(201,122,26,.15); }
+
+/* ══════════════════════════════════════
+   PHOTO GALLERY SECTION
+══════════════════════════════════════ */
+.gallery { background: var(--bark); padding: clamp(70px,10vw,130px) 0; }
+.gallery-header { text-align: center; margin-bottom: 52px; }
+.gallery-header h2 { color: var(--honey-pale); margin-bottom: 10px; }
+.gallery-header p { color: rgba(255,255,255,.4); font-weight: 300; max-width: 500px; margin: 0 auto; }
+
+.gallery-masonry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+
+.gallery-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .8s cubic-bezier(.4,0,.2,1);
+}
+.gallery-tile:hover img { transform: scale(1.07); }
+
+.gallery-tile--tall { grid-row: span 2; }
+.gallery-tile--tall img { min-height: 520px; }
+.gallery-tile:not(.gallery-tile--tall) img { min-height: 250px; }
+
+.gallery-tile-cap {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 20px 18px;
+  background: linear-gradient(to top, rgba(28,18,8,.85) 0%, transparent 100%);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all .4s;
+}
+.gallery-tile:hover .gallery-tile-cap { opacity: 1; transform: translateY(0); }
+.gallery-tile-cap span {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--honey-pale);
+}
+
+/* label badge */
+.gallery-tile-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  padding: 5px 12px;
+  background: rgba(28,18,8,.7);
+  backdrop-filter: blur(6px);
+  color: var(--honey-pale);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid rgba(232,168,62,.35);
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .gallery-masonry { grid-template-columns: 1fr 1fr; }
+  .gallery-tile--tall { grid-row: auto; }
+  .gallery-tile--tall img, .gallery-tile:not(.gallery-tile--tall) img { min-height: 220px; }
+}
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { height: 55vw; min-height: 340px; }
+  .hero-img-overlay { background: linear-gradient(to bottom, var(--cream) 0%, transparent 20%); }
+  .story-grid { grid-template-columns: 1fr; gap: 40px; }
+  .story-imgs { grid-template-columns: 1fr 1fr; }
+  .story-img.tall img, .story-img img { height: 200px; }
+  .story-img.tall { grid-row: auto; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .products-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .origin-strip-inner { flex-wrap: wrap; }
+  .origin-item { flex: 1 1 50%; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .why-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+  .hero-trust { gap: 16px; }
+  .products-grid { max-width: 100%; }
+  .origin-item { flex: 1 1 100%; }
+  .gallery-masonry { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo"><em>Kashmir</em> <span>Wild Honey</span></div>
+    <div class="nav-links">
+      <a href="#story">Our Story</a>
+      <a href="#why">Why Apis Cerana</a>
+      <a href="#products">Shop</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#products" class="nav-cta">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Wild-Harvested · Rawalakot, Kashmir
+    </div>
+    <h1>Pure Honey<br>from the <em>Heart of Kashmir</em></h1>
+    <p class="hero-sub">Handcrafted by Apis cerana — Kashmir's native mountain honeybee — foraging on wild herbs, wildflowers, and alpine blossoms above 5,000 feet.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">
+        Shop Honey
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#story" class="btn-secondary">Our Story</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-pill"><span class="trust-pill-icon">🌿</span> 100% Raw & Unfiltered</div>
+      <div class="trust-pill"><span class="trust-pill-icon">🐝</span> Apis Cerana Native Bee</div>
+      <div class="trust-pill"><span class="trust-pill-icon">🏔️</span> Mountain Harvested</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img" src="https://picsum.photos/seed/honeycomb1/900/700" alt="Honey combs and honey">
+    <div class="hero-img-overlay"></div>
+    <div class="drip-accent">
+      <div class="drip-num">100%</div>
+      <div class="drip-label">Natural &<br>Unprocessed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN STRIP -->
+<div class="origin-strip">
+  <div class="origin-strip-inner">
+    <div class="origin-item reveal">
+      <div class="origin-icon">📍</div>
+      <div class="origin-text">
+        <strong>Rawalakot, AJK</strong>
+        <span>Nestled at 5,000–7,000 ft elevation</span>
+      </div>
+    </div>
+    <div class="origin-item reveal d1">
+      <div class="origin-icon">🐝</div>
+      <div class="origin-text">
+        <strong>Apis Cerana Bee</strong>
+        <span>Kashmir's indigenous wild honeybee</span>
+      </div>
+    </div>
+    <div class="origin-item reveal d2">
+      <div class="origin-icon">🌸</div>
+      <div class="origin-text">
+        <strong>Wild Herbal Nectar</strong>
+        <span>Thyme, ajwain, wild mustard & alpine flora</span>
+      </div>
+    </div>
+    <div class="origin-item reveal d3">
+      <div class="origin-icon">🍃</div>
+      <div class="origin-text">
+        <strong>Zero Additives</strong>
+        <span>No heating, no filtering, no mixing</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-imgs">
+        <div class="story-img tall reveal">
+          <img src="https://picsum.photos/seed/kashmirpeak/600/500" alt="Kashmir mountains">
+        </div>
+        <div class="story-img reveal d1">
+          <img src="https://picsum.photos/seed/beekeeper9/600/400" alt="Beekeeper at work">
+        </div>
+        <div class="story-img reveal d2">
+          <img src="https://picsum.photos/seed/rawcomb44/600/400" alt="Honeycomb closeup">
+        </div>
+      </div>
+      <div class="story-content">
+        <span class="eyebrow">Our Story</span>
+        <h2>From the Mountains of Rawalakot, to Your Table</h2>
+        <p>Nestled in the Poonch district of Azad Kashmir, Rawalakot sits at an elevation where pine forests meet alpine meadows blanketed in wild herbs. For generations, our family has kept hives of <em>Apis cerana</em> — the small, hardy native bee of Kashmir — who have foraged these pristine highlands long before we arrived.</p>
+        <p>Unlike commercial honey, our harvest is small, seasonal, and entirely natural. Each jar carries the distinct flavour of the flowers our bees visit: wild thyme, ajwain, chestnut blossom, and mountain wildflowers that only bloom for a few weeks each year.</p>
+        <p>We believe you deserve to taste Kashmir exactly as it is — raw, wild, and alive.</p>
+        <div class="story-sig">Bilal & Family, Rawalakot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY APIS CERANA -->
+<section class="why" id="why">
+  <div class="why-bg"></div>
+  <div class="container">
+    <div class="why-header reveal">
+      <span class="eyebrow">Why It Matters</span>
+      <h2>The Apis Cerana Difference</h2>
+      <p>Not all honey is equal. Kashmir's native bee produces something truly special — here's why it's worth seeking out.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🐝</span>
+        <h3>Native Wild Bee</h3>
+        <p>Apis cerana is indigenous to South Asia and perfectly adapted to Kashmir's terrain. Smaller and more agile than European bees, they access flowers other bees cannot reach.</p>
+      </div>
+      <div class="why-card reveal d1">
+        <span class="why-icon">🌿</span>
+        <h3>Herbal Medicinal Flora</h3>
+        <p>Our bees forage on wild thyme, black seed, caraway, and alpine herbs long used in traditional Kashmiri medicine, imparting bioactive compounds into every drop.</p>
+      </div>
+      <div class="why-card reveal d2">
+        <span class="why-icon">✨</span>
+        <h3>Higher Enzyme Activity</h3>
+        <p>Studies show Apis cerana honey has significantly higher levels of diastase enzyme and antioxidants compared to commercially produced Apis mellifera honey.</p>
+      </div>
+      <div class="why-card reveal d3">
+        <span class="why-icon">❄️</span>
+        <h3>Cold Altitude Purity</h3>
+        <p>Harvested above 5,000 feet, our honey is never exposed to pesticides, air pollution, or industrial agriculture. Clean mountain air means clean honey.</p>
+      </div>
+      <div class="why-card reveal d4">
+        <span class="why-icon">🔥</span>
+        <h3>Never Heated</h3>
+        <p>We never heat our honey. Raw honey retains all its natural enzymes, pollen, propolis, and health properties that processing destroys in commercial varieties.</p>
+      </div>
+      <div class="why-card reveal d1">
+        <span class="why-icon">🌍</span>
+        <h3>Conservation Impact</h3>
+        <p>By choosing Apis cerana honey, you support the preservation of Kashmir's native bee population, which is under threat from the spread of commercial European beekeeping.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="products-header reveal">
+      <span class="eyebrow" style="color:var(--honey-light)">Our Collection</span>
+      <h2>Choose Your Honey</h2>
+      <p>Each variety is harvested at a different elevation or season, giving it a unique flavour profile and wellness character.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-img">
+          <img src="https://picsum.photos/seed/wildhoney/600/400" alt="Wild Herb Honey">
+          <div class="product-tag">Best Seller</div>
+        </div>
+        <div class="product-body">
+          <h3>Wild Herb Honey</h3>
+          <p>Our flagship. Bees forage on wild thyme, ajwain, and mountain herbs. Aromatic, slightly spiced, and deeply complex. Perfect for tea or eaten straight from the spoon.</p>
+          <div class="product-footer">
+            <div class="product-price">
+              Rs. 1,800
+              <small>per 500g jar</small>
+            </div>
+            <button class="btn-buy" onclick="alert('WhatsApp us at +92 300 0000000 to order!')">Order Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal d1">
+        <div class="product-img">
+          <img src="https://picsum.photos/seed/wildflower5/600/400" alt="Alpine Wildflower Honey">
+          <div class="product-tag">Limited Season</div>
+        </div>
+        <div class="product-body">
+          <h3>Alpine Wildflower Honey</h3>
+          <p>Harvested during the spring bloom when meadows burst with dozens of wildflower varieties. Light, floral, and gently sweet — a true taste of Kashmiri spring.</p>
+          <div class="product-footer">
+            <div class="product-price">
+              Rs. 2,200
+              <small>per 500g jar</small>
+            </div>
+            <button class="btn-buy" onclick="alert('WhatsApp us at +92 300 0000000 to order!')">Order Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal d2">
+        <div class="product-img">
+          <img src="https://picsum.photos/seed/combslab3/600/400" alt="Raw Comb Honey">
+          <div class="product-tag">Raw Comb</div>
+        </div>
+        <div class="product-body">
+          <h3>Raw Comb Honey</h3>
+          <p>The most natural form of honey that exists. Cut directly from the hive, beeswax and all. Chew the comb, enjoy the honey, and experience millennia of natural perfection.</p>
+          <div class="product-footer">
+            <div class="product-price">
+              Rs. 3,000
+              <small>per 400g slab</small>
+            </div>
+            <button class="btn-buy" onclick="alert('WhatsApp us at +92 300 0000000 to order!')">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="process-header reveal">
+      <span class="eyebrow">How We Do It</span>
+      <h2>From Hive to Your Home</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <span class="step-icon">🌸</span>
+        <h3>Bees Forage Freely</h3>
+        <p>Our Apis cerana bees roam 3–5km in every direction, collecting nectar from wild herbs and alpine blossoms across untouched mountain terrain.</p>
+      </div>
+      <div class="process-step reveal d1">
+        <div class="step-num">02</div>
+        <span class="step-icon">🏕️</span>
+        <h3>Seasonal Harvest</h3>
+        <p>We harvest only twice a year — spring and late summer — ensuring bees retain enough honey for their own needs throughout winter.</p>
+      </div>
+      <div class="process-step reveal d2">
+        <div class="step-num">03</div>
+        <span class="step-icon">🫙</span>
+        <h3>Raw Bottling</h3>
+        <p>Honey is strained through a coarse cloth to remove wax and debris, then bottled at room temperature. No heating. No processing. No additives.</p>
+      </div>
+      <div class="process-step reveal d3">
+        <div class="step-num">04</div>
+        <span class="step-icon">📦</span>
+        <h3>Delivered to You</h3>
+        <p>We ship across Pakistan. Orders placed by Monday are dispatched the same week. WhatsApp us to arrange your order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <span class="eyebrow" style="color:var(--honey-light)">From the Hive</span>
+      <h2>See Our Bees at Work</h2>
+      <p>Every jar tells a story. Here's a glimpse into the world of Apis cerana — from wildflower meadows to tiny hands reaching for their first spoonful.</p>
+    </div>
+    <div class="gallery-masonry">
+
+      <!-- Tall left — honeybee on flower -->
+      <div class="gallery-tile gallery-tile--tall reveal">
+        <img
+          src="https://picsum.photos/seed/beeonflower/800/1040"
+          alt="Honeybee on flower"
+          alt="Honeybee on flower"
+        >
+        <div class="gallery-tile-badge">🐝 Apis Cerana</div>
+        <div class="gallery-tile-cap"><span>Native Bee on Alpine Blossom</span></div>
+      </div>
+
+      <!-- Top centre — honeycomb closeup -->
+      <div class="gallery-tile reveal d1">
+        <img src="https://picsum.photos/seed/goldcomb2/700/500" alt="Raw honeycomb closeup">
+        <div class="gallery-tile-badge">🍯 Raw Comb</div>
+        <div class="gallery-tile-cap"><span>Golden Comb Fresh from the Hive</span></div>
+      </div>
+
+      <!-- Top right — bees on comb -->
+      <div class="gallery-tile reveal d2">
+        <img src="https://picsum.photos/seed/hivebees7/700/500" alt="Bees on honeycomb">
+        <div class="gallery-tile-badge">🏕️ In the Hive</div>
+        <div class="gallery-tile-cap"><span>Bees Capping Fresh Honeycomb</span></div>
+      </div>
+
+      <!-- Bottom centre — baby eating honey -->
+      <div class="gallery-tile reveal d1">
+        <img src="https://picsum.photos/seed/babyhoney/700/500" alt="Baby tasting honey">
+        <div class="gallery-tile-badge">🍼 First Taste</div>
+        <div class="gallery-tile-cap"><span>Pure Enough for Little Ones</span></div>
+      </div>
+
+      <!-- Bottom right — honey drip jar -->
+      <div class="gallery-tile reveal d3">
+        <img src="https://picsum.photos/seed/honeyjar8/700/500" alt="Honey jar dripping">
+        <div class="gallery-tile-badge">✨ Raw Honey</div>
+        <div class="gallery-tile-cap"><span>Unfiltered, Unheated, Alive</span></div>
+      </div>
+
+    </div>
+
+    <!-- Sweet caption row -->
+    <div style="display:flex;justify-content:center;gap:40px;margin-top:40px;flex-wrap:wrap;" class="reveal">
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--honey-light);line-height:1;">10,000+</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:6px;">Bees per Hive</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--honey-light);line-height:1;">2×</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:6px;">Annual Harvest</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--honey-light);line-height:1;">5000ft</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:6px;">Harvest Elevation</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--honey-light);line-height:1;">0</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:6px;">Additives Ever</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="eyebrow">What People Say</span>
+      <h2>Trusted by Honey Lovers</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I've tried many types of honey but nothing compares to this. You can actually taste the mountains — it's floral, complex, and completely unlike anything in the market."</p>
+        <div class="testi-author">
+          <strong>Sana Mirza</strong>
+          <span>Lahore · Wild Herb Honey</span>
+        </div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"My children were sick and my doctor suggested raw honey. This is the only truly raw honey I've found in Pakistan. It even crystallised naturally which I was told is a sign of purity."</p>
+        <div class="testi-author">
+          <strong>Ahmed Raza</strong>
+          <span>Rawalpindi · Alpine Wildflower</span>
+        </div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Ordered the raw comb honey as a gift for my parents and they were absolutely delighted. The packaging was careful and it arrived perfectly. Will order again every season."</p>
+        <div class="testi-author">
+          <strong>Nadia Khan</strong>
+          <span>Islamabad · Raw Comb Honey</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container reveal">
+    <span class="eyebrow" style="color:rgba(255,255,255,.7)">Order Today</span>
+    <h2>Taste Kashmir in Every Spoonful</h2>
+    <p>Wild-harvested, raw, and delivered straight from our mountain hives to your door. Limited seasonal supply.</p>
+    <a href="https://wa.me/923000000000" class="btn-white">
+      🛒 &nbsp;Order on WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Kashmir Wild Honey</div>
+        <p>Small-batch, raw Apis cerana honey harvested from the wild mountains of Rawalakot, Azad Kashmir. Family-run since 2010.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#why">Why Apis Cerana</a></li>
+          <li><a href="#products">Shop Honey</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Get in Touch</h5>
+        <ul>
+          <li><a href="https://wa.me/923000000000">📱 WhatsApp: +92 300 000 0000</a></li>
+          <li><a href="mailto:hello@kashmirwildhoney.pk">✉️ hello@kashmirwildhoney.pk</a></li>
+          <li><a href="#">📍 Rawalakot, AJK, Pakistan</a></li>
+          <li><a href="#">🚚 Ships across Pakistan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Kashmir Wild Honey. All rights reserved. Made with 🍯 in Rawalakot, Kashmir.</p>
+      <div class="footer-socials">
+        <a class="footer-social" href="#" title="Facebook">📘</a>
+        <a class="footer-social" href="#" title="Instagram">📸</a>
+        <a class="footer-social" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); observer.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
